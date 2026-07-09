@@ -1,3 +1,4 @@
+const axios = require("axios");
 require("dotenv").config();
 
 const { App } = require("@slack/bolt");
@@ -27,4 +28,41 @@ app.command("/alibot211-help", async ({ ack, respond }) => {
 /alibot211-ping - Check bot latency
 /alibot211-catfact - Get a cat fact`
   });
+});
+app.command("/alibot211-catfact", async ({ ack, respond }) => {
+  await ack();
+
+  try {
+    const response = await axios.get("https://catfact.ninja/fact");
+    await respond({ text: `Cat Fact:\n${response.data.fact}` });
+  } catch (err) {
+    await respond({ text: "Failed to fetch a cat fact." });
+  }
+});
+app.command("/alibot211-joke", async ({ ack, respond }) => {
+  await ack();
+
+  try {
+    const response = await axios.get("https://official-joke-api.appspot.com/random_joke");
+    await respond({
+      text:
+`${response.data.setup}
+
+${response.data.punchline}`
+    });
+  } catch (err) {
+    await respond({ text: "Failed to fetch a joke." });
+  }
+});
+
+app.command('/roll', async ({ command, ack, say }) => {
+  await ack();
+  const roll = Math.floor(Math.random() * 6) + 1;
+  await say(`🎲 <@${command.user_id}> rolled a **${roll}**!`);
+});
+
+app.command('/time', async ({ command, ack, say }) => {
+  await ack();
+  const currentTime = new Date().toLocaleTimeString();
+  await say(`⏰ The current server time is **${currentTime}**.`);
 });
