@@ -18,7 +18,7 @@ app.command("/alibot211-ping", async ({ command, ack, respond }) => {
 app.command("/alibot211-help", async ({ command, ack, respond }) => {
   await ack();
   await respond({
-    text: `Available Commands:\n/alibot211-ping - Check bot latency\n/alibot211-catfact - Get a cat fact`
+    text: `Available Commands:\n/alibot211-ping - Check bot latency\n/alibot211-catfact - Get a cat fact \n/alibot211-joke - Get a random joke\n/alibot211-roll - Roll a dice\n/alibot211-time - Get the current server time`
   });
 });
 
