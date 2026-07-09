@@ -1,6 +1,5 @@
 const axios = require("axios");
 require("dotenv").config();
-
 const { App } = require("@slack/bolt");
 
 const app = new App({
@@ -16,22 +15,15 @@ app.command("/alibot211-ping", async ({ command, ack, respond }) => {
   await respond({ text: `Pong!\nLatency: ${latency}ms` });
 });
 
-(async () => {
-  await app.start();
-  console.log("bot is running!");
-})();
-app.command("/alibot211-help", async ({ ack, respond }) => {
+app.command("/alibot211-help", async ({ command, ack, respond }) => {
   await ack();
   await respond({
-    text:
-`Available Commands:
-/alibot211-ping - Check bot latency
-/alibot211-catfact - Get a cat fact`
+    text: `Available Commands:\n/alibot211-ping - Check bot latency\n/alibot211-catfact - Get a cat fact`
   });
 });
-app.command("/alibot211-catfact", async ({ ack, respond }) => {
-  await ack();
 
+app.command("/alibot211-catfact", async ({ command, ack, respond }) => {
+  await ack();
   try {
     const response = await axios.get("https://catfact.ninja/fact");
     await respond({ text: `Cat Fact:\n${response.data.fact}` });
@@ -39,30 +31,30 @@ app.command("/alibot211-catfact", async ({ ack, respond }) => {
     await respond({ text: "Failed to fetch a cat fact." });
   }
 });
-app.command("/alibot211-joke", async ({ ack, respond }) => {
-  await ack();
 
+app.command("/alibot211-joke", async ({ command, ack, respond }) => {
+  await ack();
   try {
     const response = await axios.get("https://official-joke-api.appspot.com/random_joke");
-    await respond({
-      text:
-`${response.data.setup}
-
-${response.data.punchline}`
-    });
+    await respond({ text: `${response.data.setup}\n\n${response.data.punchline}` });
   } catch (err) {
-    await respond({ text: "Failed to fetch a joke." });
+    await respond({ text: " I am not in the mood to tell jokes." });
   }
 });
 
-app.command('/roll', async ({ command, ack, say }) => {
+app.command('/alibot211-roll', async ({ command, ack, say }) => {
   await ack();
   const roll = Math.floor(Math.random() * 6) + 1;
-  await say(`🎲 <@${command.user_id}> rolled a **${roll}**!`);
+  await say(` <@${command.user_id}> rolled a **${roll}**!`);
 });
 
-app.command('/time', async ({ command, ack, say }) => {
+app.command('/alibot211-time', async ({ command, ack, say }) => {
   await ack();
   const currentTime = new Date().toLocaleTimeString();
-  await say(`⏰ The current server time is **${currentTime}**.`);
+  await say(` The current server time is **${currentTime}**.`);
 });
+
+(async () => {
+  await app.start();
+  console.log("bot is running");
+})();
