@@ -1,21 +1,39 @@
-# 🤖 alibot211 - Custom Slack Bolt Bot
+# 🤖 alibot211 
 
-A full-featured, interactive Slack bot built using JavaScript (Node.js) and the official `@slack/bolt` framework. This bot uses **Socket Mode** to establish a secure, live WebSocket connection to Slack's APIs, enabling instant event processing without needing complex reverse-proxies or public HTTP endpoints during development.
+alibot211 is a Slack bot created by following the Hack Club Stardance guide. [Find the full guide here](https://stardance.hackclub.com/missions/slack-bot). This bot was built using JavaScript and Node.js. The purpose of this bot is to create a better experience for your Slack workspace through a set of modifiable commands that you can adjust based on your needs.
 
 ---
 
-## 🚀 Features & Commands
+## Requirements
 
-The bot comes equipped with 5 built-in slash commands ranging from utility testing to interactive entertainment:
+Before running this bot, you need to have the following installed and set up:
 
-| Command | Action | API Integration |
+* **Node.js & npm:** Installed on your computer to run the JavaScript. 
+  * *Install via terminal:* `winget install OpenJS.NodeJS` (Windows), `brew install node` (macOS), or `sudo apt install nodejs npm` (Linux).
+* **Git:** Installed on your computer to manage version control and deployment. 
+  * *Install via terminal:* `winget install Git.Git` (Windows), `brew install git` (macOS), or `sudo apt install git` (Linux).
+* **Slack App Configuration:** You need to go to the [Slack API Dashboard](https://api.slack.com/apps), click **Create New App**, and select **From Scratch**. Make sure to:
+  * Enable **Socket Mode** under the Socket Mode tab (this generates your App Token).
+  * Go to the **Slash Commands** tab and create your custom commands.
+* **Slack Tokens:** You will need to grab two specific tokens from your Slack App page:
+  * **SLACK_APP_TOKEN:** Found under *Basic Information -> App-Level Tokens* (starts with `xapp-`).
+  * **SLACK_BOT_TOKEN:** Found under *OAuth & Permissions -> Bot User OAuth Token* (starts with `xoxb-`).
+* **Hosting Server (Optional):** To keep the bot running 24/7 even when your laptop is closed, you need a hosting service. I personally hosted my bot on Hack Club's Linux server framework, **Nest**.
+
+*Note: For a more detailed, step-by-step understanding of how to configure the Slack App and grab these tokens, you should check out the [Hack Club Stardance Guide](https://stardance.hackclub.com/missions/slack-bot).*
+# Commands
+
+## Bot Commands
+
+The bot has 5 simple slash commands you can use in your workspace:
+
+| Command | What it does | How it works |
 | :--- | :--- | :--- |
-| `/alibot211-ping` | Checks bot latency and server response round-trip time. | Internal Benchmark |
-| `/alibot211-help` | Lists all available commands with brief descriptions. | Static Context |
-| `/alibot211-catfact` | Fetches a random, educational cat fact in real-time. | [CatFact Ninja API](https://catfact.ninja) |
-| `/alibot211-joke` | Delivers a random, structured setup-and-punchline joke. | [Official Joke API](https://official-joke-api.appspot.com) |
-| `/roll` | Simulates a standard 6-sided dice roll for the user. | Math Randomizer |
-| `/time` | Displays the current local clock time running on the server. | Native JS Date |
+| `/alibot211-ping` | Responds with "Pong!" to test if the bot is alive. | Message response |
+| `/alibot211-roll` | Rolls a 6-sided dice and gives you a number. | Uses JavaScript `Math.random()` |
+| `/alibot211-time` | Tells you the current time on the server. | Uses the JavaScript `Date()` function |
+| `/alibot211-catfact` | Sends a random fun fact about cats into the chat. | Fetches data from the [CatFact Ninja API](https://catfact.ninja) using `axios` |
+| `/alibot211-joke` | Tells a random joke. | Fetches data from the [Official Joke API](https://official-joke-api.appspot.com) using `axios` |
 
 ---
 
