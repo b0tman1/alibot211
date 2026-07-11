@@ -115,10 +115,12 @@ Follow these steps to get it running in your own workspace.
 npm install
 
 3. **Create a `.env` file in the project folder and paste your specific keys:**
-SLACK_BOT_TOKEN=xoxb-your-copied-bot-token
-SLACK_APP_TOKEN=xapp-your-copied-app-token
+   ```bash
+ SLACK_BOT_TOKEN=xoxb-your-copied-bot-token
+ SLACK_APP_TOKEN=xapp-your-copied-app-token
 4. **Start the bot locally:**
-node index.js
+   ```bash
+ node index.js
 
 ---
 
