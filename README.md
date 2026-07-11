@@ -95,7 +95,7 @@ Follow these steps to get it running in your own workspace.
 1. Go to [api.slack.com/apps](https://api.slack.com/apps) and click **Create New App** (choose **From Scratch**).
 2. Head to **Settings > Basic Information**, scroll down to **App-Level Tokens**, and click **Generate Token and Scopes**. Add the `connections:write` scope, name it, and copy the generated `xapp-...` token.
 3. Head to **Features > App Home** and toggle **Socket Mode** to ON.
-4. Go to **Features > OAuth & Permissions**, scroll down to **Scopes**, and add `commands` and `chat:write` under Bot Token Scopes.
+4. Go to **Features > OAuth & Permissions**, scroll down to **Scopes**, and add `commands`, `chat:write`, `app_mentions:read` and `channels:history` under Bot Token Scopes.
 5. Scroll back up on that same page, click **Install to Workspace**, and copy your new `xoxb-...` token.
 6. Go to **Features > Slash Commands** and click **Create New Command** for each of these 6 names:
    * `/alibot211-ping`
@@ -110,7 +110,7 @@ Follow these steps to get it running in your own workspace.
 1. Clone this repository and open the directory:
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/alibot211.git
+   git clone https://github.com/b0tman1/alibot211.git
    cd alibot211
    ```
 
@@ -132,11 +132,104 @@ Follow these steps to get it running in your own workspace.
    ```bash
    node index.js
    ``
+   > [!IMPORTANT]
+> Your Slack Bot Token and App Token are private credentials. Keep them in your local `.env` file and never include them in version control. If these credentials are accidentally leaked, regenerate them in your Slack app settings.
+---
+## Run the bot 24/7
+
+Deploy your bot to a Hack Club Nest server so it stays online.
+
+### 1. Connect to Your Nest Server
+
+Open a terminal and connect to your container:
+
+```bash
+ssh root@your-nest-domain-or-ip
+```
+
+If this is a fresh container, install the required software:
+
+```bash
+apt update
+apt install -y git curl
+
+curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
+apt install -y nodejs
+```
+
 ---
 
-## 💾 Installation & Local Setup
+### 2. Download Your Project
 
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git](https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git)
-   cd YOUR-REPO-NAME
+Clone your repository and install all required packages:
+
+```bash
+git clone https://github.com/B0tman1/alibot211.git
+cd alibot211
+npm install
+```
+
+---
+
+### 3. Add Your Environment Variables
+
+Create your environment file:
+
+```bash
+nano .env
+```
+
+Paste in your Slack tokens:
+
+```env
+SLACK_BOT_TOKEN=xoxb-your-bot-token
+SLACK_APP_TOKEN=xapp-your-app-token
+```
+
+When finished:
+
+- Press **Ctrl + O** to save.
+- Press **Enter** to confirm.
+- Press **Ctrl + X** to exit.
+
+---
+
+### 4. Install the Service
+
+This project includes a `slackbot.service` file.
+
+Copy it into your system's service directory:
+
+```bash
+cp slackbot.service /etc/systemd/system/
+```
+
+---
+
+### 5. Start the Bot Automatically
+
+Reload systemd and start the service:
+
+```bash
+systemctl daemon-reload
+systemctl enable slackbot.service
+systemctl start slackbot.service
+```
+
+From now on, your bot will automatically start whenever the server reboots.
+
+---
+
+### 6. Helpful Management Commands
+
+Use these commands whenever you need to manage the bot:
+
+| Action | Command |
+|--------|---------|
+| Check if it's running | `systemctl status slackbot.service` |
+| Restart the bot | `systemctl restart slackbot.service` |
+| Stop the bot | `systemctl stop slackbot.service` |
+| Watch live logs | `journalctl -fu slackbot.service` |
+
+> [!SUCCESS]
+> Your bot is now configured as a system service, allowing it to run in the background 24/7 and automatically recover after server restarts.
