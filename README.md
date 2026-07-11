@@ -110,15 +110,16 @@ Follow these steps to get it running in your own workspace.
    ```bash
    git clone [https://github.com/YOUR-USERNAME/alibot211.git](https://github.com/YOUR-USERNAME/alibot211.git)
    cd alibot211
+   
+2. Install the project dependencies:
+ ```bash
+ npm install
 
-2. **Install the project dependencies:**
-npm install
-
-3. **Create a `.env` file in the project folder and paste your specific keys:**
+3. Create a `.env` file in the project folder and paste your specific keys:
    ```bash
  SLACK_BOT_TOKEN=xoxb-your-copied-bot-token
  SLACK_APP_TOKEN=xapp-your-copied-app-token
-4. **Start the bot locally:**
+4. Start the bot locally:
    ```bash
  node index.js
 
