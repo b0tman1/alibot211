@@ -83,23 +83,42 @@ Need a quick laugh? This command fetches a random joke from a public database us
 
 <img src="assets/joke.gif" alt="/alibot211-joke demo" width="100%" />
 
-## 🛠️ Prerequisites
-
-Before running this project, ensure you have the following installed on your machine:
-* [Node.js](https://nodejs.org/) (v16.x or higher recommended)
-* [npm](https://www.npmjs.com/) (Node Package Manager)
-* A [Slack Workspace](https://slack.com/) where you have administrative or app-installation privileges.
-
 ---
 
-## ⚙️ App Configuration (Slack Developer Portal)
+## Installat & Setup
 
-To make these commands function, you must enable and configure them inside the [Slack API Dashboard](https://api.slack.com/apps):
+Running this bot requires you to install it and configurate it on your own for it to work on your specific workspace. This comes with the advantages such as being able to modify,change, and add commands, as well as changing the bot's name to meet your prefrences.
 
-1. **Enable Socket Mode:** Navigate to *Settings > Socket Mode* and toggle it **On**. Generate an App-Level Token with `connections:write` scopes.
-2. **Configure Slash Commands:** Navigate to *Features > Slash Commands* and create a new profile for each command listed in the features table above. 
-   * *Note: Because Socket Mode is enabled, you do not need to provide an HTTP Request URL.*
-3. **App Scopes:** Under *Features > OAuth & Permissions*, ensure your Bot Token possesses the `commands` and `chat:write` scopes.
+Follow these steps to get it running in your own workspace.
+
+### 1. Configure the Slack Dashboard
+1. Go to [api.slack.com/apps](https://api.slack.com/apps) and click **Create New App** (choose **From Scratch**).
+2. Head to **Settings > Basic Information**, scroll down to **App-Level Tokens**, and click **Generate Token and Scopes**. Add the `connections:write` scope, name it, and copy the generated `xapp-...` token.
+3. Head to **Features > App Home** and toggle **Socket Mode** to ON.
+4. Go to **Features > OAuth & Permissions**, scroll down to **Scopes**, and add `commands` and `chat:write` under Bot Token Scopes.
+5. Scroll back up on that same page, click **Install to Workspace**, and copy your new `xoxb-...` token.
+6. Go to **Features > Slash Commands** and click **Create New Command** for each of these 6 names:
+   * `/alibot211-ping`
+   * `/alibot211-help`
+   * `/alibot211-roll`
+   * `/alibot211-time`
+   * `/alibot211-catfact`
+   * `/alibot211-joke`
+
+### 2. Install and Run the Code
+1. Clone this repository and open the directory:
+   ```bash
+   git clone [https://github.com/YOUR-USERNAME/alibot211.git](https://github.com/YOUR-USERNAME/alibot211.git)
+   cd alibot211
+
+2. **Install the project dependencies:**
+npm install
+
+3. **Create a `.env` file in the project folder and paste your specific keys:**
+SLACK_BOT_TOKEN=xoxb-your-copied-bot-token
+SLACK_APP_TOKEN=xapp-your-copied-app-token
+4. **Start the bot locally:**
+node index.js
 
 ---
 
