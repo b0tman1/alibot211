@@ -34,7 +34,23 @@ The bot has 5 simple slash commands you can use in your workspace:
 | `/alibot211-time` | Tells you the current time on the server. | Uses the JavaScript `Date()` function |
 | `/alibot211-catfact` | Sends a random fun fact about cats into the chat. | Fetches data from the [CatFact Ninja API](https://catfact.ninja) using `axios` |
 | `/alibot211-joke` | Tells a random joke. | Fetches data from the [Official Joke API](https://official-joke-api.appspot.com) using `axios` |
+| `/alibot211-help` | Lists all of the available bot commands and what they do. | Message response |
 
+# Commands Preview
+1. `/alibot211-ping`
+Checks if the bot is alive. If everything is working, the bot will immediately reply "Pong!".
+
+<img src="assets/ping.gif alt="/alibot211-ping demo" width="100%" />
+
+2. `/alibot211-help`
+Stuck? Use this command to see list of all the commands you can use with alibot211 and a description of each.
+
+<img src="assets/help.gif" alt="/alibot211-help demo" width="100%" />
+
+3. `/alibot211-roll`
+Roll a six-sided dice. It calculates a random number between 1 and 6 using JavaScript's `Math.random()`.
+
+<img src="assets/roll.gif" alt="/alibot211-roll demo" width="100%" />
 ---
 
 ## 🛠️ Prerequisites
