@@ -37,21 +37,51 @@ The bot has 5 simple slash commands you can use in your workspace:
 | `/alibot211-help` | Lists all of the available bot commands and what they do. | Message response |
 
 # Commands Preview
-1. `/alibot211-ping`
+## Bot Commands & Previews
+
+The bot comes with 6 simple slash commands. Here is exactly what they do and how they look in action:
+
+---
+
+### 1. `/alibot211-ping`
 Checks if the bot is alive. If everything is working, the bot will immediately reply "Pong!".
 
-<img src="assets/ping.gif alt="/alibot211-ping demo" width="100%" />
+<img src="assets/ping.gif" alt="/alibot211-ping demo" width="100%" />
 
-2. `/alibot211-help`
-Stuck? Use this command to see list of all the commands you can use with alibot211 and a description of each.
+---
+
+### 2. `/alibot211-help`
+Stuck? Use this command to see list of all the commands you can use with alibot211.
 
 <img src="assets/help.gif" alt="/alibot211-help demo" width="100%" />
 
-3. `/alibot211-roll`
+---
+
+### 3. `/alibot211-roll`
 Roll a six-sided dice. It calculates a random number between 1 and 6 using JavaScript's `Math.random()`.
 
 <img src="assets/roll.gif" alt="/alibot211-roll demo" width="100%" />
+
 ---
+
+### 4. `/alibot211-time`
+Prints the current time from the server your bot is hosted on (using the native `Date()` function).
+
+<img src="assets/time.gif" alt="/alibot211-time demo" width="100%" />
+
+---
+
+### 5. `/alibot211-catfact`
+Connects to an external cat fact API database via `axios` and sends a fact about cats.
+
+<img src="assets/catfact.gif" alt="/alibot211-catfact demo" width="100%" />
+
+---
+
+### 6. `/alibot211-joke`
+Need a quick laugh? This command fetches a random joke from a public database using `axios`.
+
+<img src="assets/joke.gif" alt="/alibot211-joke demo" width="100%" />
 
 ## 🛠️ Prerequisites
 
