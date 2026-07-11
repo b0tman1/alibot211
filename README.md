@@ -85,9 +85,9 @@ Need a quick laugh? This command fetches a random joke from a public database us
 
 ---
 
-## Installat & Setup
+## Installation & Setup
 
-Running this bot requires you to install it and configurate it on your own for it to work on your specific workspace. This comes with the advantages such as being able to modify,change, and add commands, as well as changing the bot's name to meet your prefrences.
+Running this bot requires you to install and configure it for your own Slack workspace. This allows you to customize commands, rename the bot, and modify its behavior to fit your needs.
 
 Follow these steps to get it running in your own workspace.
 
@@ -131,7 +131,7 @@ Follow these steps to get it running in your own workspace.
 
    ```bash
    node index.js
-   ``
+   ```
 
 > [!IMPORTANT]
 > Your Slack Bot Token and App Token are private credentials. Keep them in your local `.env` file and never include them in version control. If these credentials are accidentally leaked, regenerate them in your Slack app settings.
