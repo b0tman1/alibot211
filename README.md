@@ -132,7 +132,8 @@ Follow these steps to get it running in your own workspace.
    ```bash
    node index.js
    ``
-   > [!IMPORTANT]
+
+> [!IMPORTANT]
 > Your Slack Bot Token and App Token are private credentials. Keep them in your local `.env` file and never include them in version control. If these credentials are accidentally leaked, regenerate them in your Slack app settings.
 ---
 ## Run the bot 24/7
