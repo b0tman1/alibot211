@@ -106,23 +106,32 @@ Follow these steps to get it running in your own workspace.
    * `/alibot211-joke`
 
 ### 2. Install and Run the Code
+
 1. Clone this repository and open the directory:
+
    ```bash
-   git clone [https://github.com/YOUR-USERNAME/alibot211.git](https://github.com/YOUR-USERNAME/alibot211.git)
+   git clone https://github.com/YOUR-USERNAME/alibot211.git
    cd alibot211
-   
+   ```
+
 2. Install the project dependencies:
- ```bash
- npm install
 
-3. Create a `.env` file in the project folder and paste your specific keys:
    ```bash
- SLACK_BOT_TOKEN=xoxb-your-copied-bot-token
- SLACK_APP_TOKEN=xapp-your-copied-app-token
+   npm install
+   ```
+
+3. Create a `.env` file in the project folder and add your Slack credentials:
+
+   ```env
+   SLACK_BOT_TOKEN=xoxb-your-copied-bot-token
+   SLACK_APP_TOKEN=xapp-your-copied-app-token
+   ```
+
 4. Start the bot locally:
-   ```bash
- node index.js
 
+   ```bash
+   node index.js
+   ``
 ---
 
 ## 💾 Installation & Local Setup
